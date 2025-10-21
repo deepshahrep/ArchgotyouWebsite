@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archgotyou | Salesforce AI Products + Consulting | Start Small, Scale Big</title>
+    <meta name="description" content="4 flat-rate AI products + enterprise Salesforce consulting. Email automation, contracts, research, product matching. Prove value first, then scale to full AI transformation.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00A1E0 0%, #0176D3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00A1E0;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #00A1E0 0%, #0176D3 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out 0.1s backwards;
+        }
+
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.95;
+            font-weight: 600;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #0176D3;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #0176D3;
+        }
+
+        /* Trust Bar */
+        .trust-bar {
+            background: #f8f9fa;
+            padding: 2rem 5%;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .trust-bar p {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .certifications {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-weight: 600;
+            color: #0176D3;
+        }
+
+        /* Value Proposition */
+        .value-prop {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-item {
+            text-align: center;
+        }
+
+        .value-item h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: #2d3748;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #6c757d;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid #00A1E0;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 161, 224, 0.2);
+        }
+
+        .product-number {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            background: linear-gradient(135deg, #00A1E0 0%, #0176D3 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .product-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.1em;
+        }
+
+        .product-card h3 {
+            color: #0176D3;
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .product-card p {
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .product-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .product-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+
+        .product-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00A1E0;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid #00A1E0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 161, 224, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.1em;
+        }
+
+        .service-card h3 {
+            color: #0176D3;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .service-card li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00A1E0;
+            font-weight: bold;
+        }
+
+        /* Problem/Solution Section */
+        .problem-solution {
+            background: #f8f9fa;
+            padding: 5rem 5%;
+        }
+
+        .ps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .ps-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .ps-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #2d3748;
+        }
+
+        .ps-card.problem h3:before {
+            content: "⚠️ ";
+        }
+
+        .ps-card.solution h3:before {
+            content: "✅ ";
+        }
+
+        .ps-card ul {
+            list-style: none;
+        }
+
+        .ps-card li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .ps-card.problem li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+        }
+
+        .ps-card.solution li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .about-text h3 {
+            color: #0176D3;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .expertise-list {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .expertise-list h4 {
+            color: #0176D3;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .expertise-list ul {
+            list-style: none;
+        }
+
+        .expertise-list li {
+            padding: 0.6rem 0;
+            padding-left: 2rem;
+            position: relative;
+            font-weight: 500;
+        }
+
+        .expertise-list li:before {
+            content: "⚡";
+            position: absolute;
+            left: 0;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #00A1E0 0%, #0176D3 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Contact */
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-content .highlight {
+            background: linear-gradient(135deg, #00A1E0 0%, #0176D3 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .contact-content .highlight h3 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            background: white;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 161, 224, 0.3);
+            color: #0176D3;
+        }
+
+        /* Footer */
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+
+            .about-content, .ps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">Archgotyou</div>
+        <ul class="nav-links">
+            <li><a href="#products">Products</a></li>
+            <li><a href="#services">Consulting</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#contact">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🏗️ Products + Consulting for Salesforce AI</div>
+            <h1>AI That Works Inside Your Salesforce</h1>
+            <p class="tagline">4 Ready-to-Deploy Products • Enterprise AI Consulting</p>
+            <p>Start with flat-rate AI products (email automation, contracts, research, product matching) or engage us for complete Salesforce AI transformation. Your choice, your timeline.</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Book a Call</a>
+                <a href="#products" class="btn btn-secondary">See Products</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="trust-bar">
+        <p>Built for Salesforce Experts</p>
+        <div class="certifications">
+            <span>⚡ Sales Cloud</span>
+            <span>🎧 Service Cloud</span>
+            <span>📧 Marketing Cloud</span>
+            <span>📊 Data Cloud</span>
+            <span>🤖 Agentforce</span>
+        </div>
+    </div>
+
+    <div class="value-prop">
+        <div class="value-grid">
+            <div class="value-item">
+                <h3>Quick Start</h3>
+                <p>4 products at flat rates—deploy in days</p>
+            </div>
+            <div class="value-item">
+                <h3>Scale Up</h3>
+                <p>Full consulting for enterprise transformation</p>
+            </div>
+            <div class="value-item">
+                <h3>Any LLM</h3>
+                <p>ChatGPT, Claude, Gemini—your choice</p>
+            </div>
+            <div class="value-item">
+                <h3>Proven Path</h3>
+                <p>Products → Results → Bigger engagements</p>
+            </div>
+        </div>
+    </div>
+
+    <section class="problem-solution">
+        <h2>The Problem with AI in Salesforce</h2>
+        <div class="ps-grid">
+            <div class="ps-card problem">
+                <h3>Current Challenges</h3>
+                <ul>
+                    <li>Agentforce is expensive for simple automation needs</li>
+                    <li>External AI tools require constant copy-pasting</li>
+                    <li>Manual email classification wastes hours daily</li>
+                    <li>Contract creation is slow and error-prone</li>
+                    <li>Product recommendations need deep expertise</li>
+                    <li>Prospect research happens outside Salesforce</li>
+                </ul>
+            </div>
+            <div class="ps-card solution">
+                <h3>Our 4 AI Products Solve This</h3>
+                <ul>
+                    <li>Auto-classify and respond to emails in Salesforce</li>
+                    <li>AI suggests perfect products from customer descriptions</li>
+                    <li>Generate contracts automatically from templates</li>
+                    <li>Research prospects and enrich data in real-time</li>
+                    <li>All AI lives inside Salesforce workflows</li>
+                    <li>Use any LLM provider—ChatGPT, Claude, or custom</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2>4 AI Products Built for Salesforce 🚀</h2>
+        <p class="section-subtitle">Get started with our ready-to-deploy products at flat-rate pricing. Each one solves a specific pain point.</p>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-number">1</div>
+                <div class="product-icon">📧🤖</div>
+                <h3>AI Email Classification & Auto-Response</h3>
+                <p>Automatically categorize incoming emails by intent, urgency, and topic. Generate context-aware responses or route to the right team member—all without leaving Salesforce.</p>
+                <ul>
+                    <li>Auto-classify by: Support, Sales, Billing, Urgent, etc.</li>
+                    <li>Smart routing based on email content</li>
+                    <li>Draft responses using AI (review before sending)</li>
+                    <li>Learn from your existing email patterns</li>
+                    <li>Integrates with Email-to-Case and Inbox</li>
+                </ul>
+            </div>
+
+            <div class="product-card">
+                <div class="product-number">2</div>
+                <div class="product-icon">🎯✨</div>
+                <h3>AI Product Suggestion Engine</h3>
+                <p>Customer describes what they need in plain English. AI analyzes your product catalog and recommends the perfect match—increasing accuracy and reducing sales cycle time.</p>
+                <ul>
+                    <li>Natural language product matching</li>
+                    <li>Analyzes product specs, features, use cases</li>
+                    <li>Ranks matches by relevance score</li>
+                    <li>Explains WHY products are recommended</li>
+                    <li>Updates as you add new products</li>
+                </ul>
+            </div>
+
+            <div class="product-card">
+                <div class="product-number">3</div>
+                <div class="product-icon">📄⚡</div>
+                <h3>AI Contract Generation</h3>
+                <p>Generate custom contracts from your templates in seconds. AI pulls data from Salesforce records, applies business rules, and creates ready-to-review documents automatically.</p>
+                <ul>
+                    <li>Template-based contract creation</li>
+                    <li>Auto-populate from Opportunity/Account data</li>
+                    <li>Apply pricing rules and terms dynamically</li>
+                    <li>Generate as PDF or Word in Salesforce Files</li>
+                    <li>Version control and approval workflow ready</li>
+                </ul>
+            </div>
+
+            <div class="product-card">
+                <div class="product-number">4</div>
+                <div class="product-icon">🔍💡</div>
+                <h3>AI Prospect Research</h3>
+                <p>Enter a company name or domain. AI researches company background, recent news, tech stack, key decision makers, and potential pain points—all enriched directly into your Lead or Account record.</p>
+                <ul>
+                    <li>Company background and industry analysis</li>
+                    <li>Recent news and funding information</li>
+                    <li>Technology stack identification</li>
+                    <li>Key decision maker insights</li>
+                    <li>Suggested talking points and pain points</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 15px;">
+            <h3 style="color: #0176D3; margin-bottom: 1rem;">The Best Part? Use Any LLM Provider</h3>
+            <p style="max-width: 700px; margin: 0 auto; line-height: 1.8;">All 4 products work with ChatGPT, Claude, Gemini, or your own custom models. Switch providers anytime. No vendor lock-in. Pay only for API usage, not per-seat licenses.</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem; padding: 3rem 2rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white;">
+            <h3 style="color: white; margin-bottom: 1rem; font-size: 2rem;">Start with a Product, Scale with Consulting</h3>
+            <p style="max-width: 800px; margin: 0 auto 1.5rem; line-height: 1.8; font-size: 1.1rem;">Most clients start with one product at a flat rate to solve an immediate pain. Once they see the value, we help them transform their entire Salesforce AI strategy—from architecture design to full implementation across Sales, Service, and Marketing clouds.</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                    <strong>Quick Win</strong>
+                    <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.5rem;">Start with one product at flat-rate pricing</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📈</div>
+                    <strong>Prove Value</strong>
+                    <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.5rem;">See immediate ROI in your workflows</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏗️</div>
+                    <strong>Scale Up</strong>
+                    <p style="font-size: 0.9rem; opacity: 0.9; margin-top: 0.5rem;">Engage us for broader AI transformation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Enterprise Salesforce AI Consulting 🎯</h2>
+        <p class="section-subtitle">Beyond individual products—we architect complete AI transformations across your Salesforce ecosystem</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏗️📊</div>
+                <h3>AI Strategy & Roadmap</h3>
+                <p>We audit your entire Salesforce org and design a comprehensive AI strategy. Where should you use Agentforce? Where do our products fit? What can be automated? Get a clear 6-12 month roadmap.</p>
+                <ul>
+                    <li>Current state analysis & pain point mapping</li>
+                    <li>AI opportunity assessment across all clouds</li>
+                    <li>Cost-benefit analysis (Agentforce vs. our products)</li>
+                    <li>Prioritized implementation roadmap</li>
+                    <li>ROI projections and success metrics</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">☁️🔗</div>
+                <h3>Multi-Cloud AI Architecture</h3>
+                <p>Expert implementation across Sales Cloud, Service Cloud, Marketing Cloud, and Data Cloud. We design unified AI experiences that work seamlessly across your entire customer journey.</p>
+                <ul>
+                    <li>Cross-cloud data integration</li>
+                    <li>Unified AI strategy across touchpoints</li>
+                    <li>Data Cloud + AI implementation</li>
+                    <li>Customer 360 with AI insights</li>
+                    <li>Marketing automation + AI personalization</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🤖⚡</div>
+                <h3>Custom Agentforce Development</h3>
+                <p>When Agentforce is the right tool, we'll build sophisticated agents tailored to your workflows. We combine Agentforce with our products for optimal cost-to-capability ratio.</p>
+                <ul>
+                    <li>Custom agent design & development</li>
+                    <li>Multi-channel deployment (chat, email, SMS)</li>
+                    <li>Integration with our product suite</li>
+                    <li>Training data optimization</li>
+                    <li>Hybrid AI strategy (Agentforce + our products)</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️✨</div>
+                <h3>Process Automation & Optimization</h3>
+                <p>Transform manual workflows into intelligent automation. We identify automation opportunities, design AI-enhanced processes, and implement using Flows, Apex, and our AI products.</p>
+                <ul>
+                    <li>Workflow audit & automation opportunities</li>
+                    <li>Custom Flow + AI integration</li>
+                    <li>Apex triggers with AI capabilities</li>
+                    <li>Data enrichment automation</li>
+                    <li>Continuous optimization & refinement</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📦🚀</div>
+                <h3>Product Deployment & Customization</h3>
+                <p>Deploy any of our 4 products with full customization for your specific needs. We handle installation, LLM provider setup, and integration with your existing Salesforce processes.</p>
+                <ul>
+                    <li>Product installation & configuration</li>
+                    <li>LLM provider setup (ChatGPT/Claude/etc.)</li>
+                    <li>Custom prompt engineering</li>
+                    <li>Template and workflow customization</li>
+                    <li>Security & permission configuration</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🎓🚀</div>
+                <h3>Training & Change Management</h3>
+                <p>AI adoption requires more than just deployment. We provide comprehensive training, documentation, and change management to ensure your team embraces and maximizes AI tools.</p>
+                <ul>
+                    <li>Admin & developer training</li>
+                    <li>End-user workshops & demos</li>
+                    <li>Best practices documentation</li>
+                    <li>Change management strategy</li>
+                    <li>Ongoing support packages</li>
+                </ul>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem; padding: 2.5rem; background: #e3f2fd; border-radius: 15px;">
+            <h3 style="color: #0176D3; margin-bottom: 1rem; font-size: 1.8rem;">Typical Engagement Path</h3>
+            <p style="max-width: 800px; margin: 0 auto 2rem; line-height: 1.8; color: #2d3748;"><strong>Phase 1:</strong> Start with one product (flat-rate) to solve immediate pain → <strong>Phase 2:</strong> See results, expand to 2-3 more products → <strong>Phase 3:</strong> Engage us for comprehensive AI strategy and implementation across your entire Salesforce org</p>
+            <p style="color: #0176D3; font-weight: 600;">Most clients invest $X,XXX for initial product, then $XX,XXX+ for full consulting engagements</p>
+        </div>
+    </section>
+
+    <section id="why-us">
+        <h2>Why Archgotyou? 🏆</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <h3>Products + Expertise = Complete Solution</h3>
+                <p>We're not just product vendors or typical consultants. We've built 4 ready-to-deploy products that solve immediate problems, AND we have deep Salesforce consulting expertise to transform your entire AI strategy.</p>
+                <p><strong>Our unique approach:</strong> Most Salesforce consultants charge $200-300/hour from day one. We let you start with a flat-rate product to prove value first. Once you see results, many clients engage us for broader strategic work—AI roadmaps, multi-cloud implementations, and complete process transformation.</p>
+                <p><strong>Why this works:</strong> The products get you quick wins and build trust. Then we can tackle bigger challenges—Data Cloud implementation, cross-cloud AI strategy, Agentforce + product hybrid architectures, and full workflow automation across your org.</p>
+                <p><strong>Vendor-agnostic philosophy:</strong> We integrate with any LLM provider (ChatGPT, Claude, Gemini, custom models). Use Agentforce where it makes sense, our products where they're more cost-effective. We recommend what's best for YOU, not what makes us the most money.</p>
+                <div class="skills">
+                    <span class="skill-tag">Product Development</span>
+                    <span class="skill-tag">Salesforce Architect</span>
+                    <span class="skill-tag">AI Strategy</span>
+                    <span class="skill-tag">Sales Cloud</span>
+                    <span class="skill-tag">Service Cloud</span>
+                    <span class="skill-tag">Marketing Cloud</span>
+                    <span class="skill-tag">Data Cloud</span>
+                    <span class="skill-tag">Agentforce</span>
+                </div>
+            </div>
+            <div class="expertise-list">
+                <h4>What Makes Us Different</h4>
+                <ul>
+                    <li>4 ready-to-deploy products for quick wins</li>
+                    <li>Deep consulting expertise for strategic work</li>
+                    <li>Flat-rate products + consulting engagements</li>
+                    <li>Work with ANY LLM provider—full flexibility</li>
+                    <li>Expert across all Salesforce clouds</li>
+                    <li>Agentforce certified + product alternatives</li>
+                    <li>Honest recommendations, not vendor pushing</li>
+                    <li>Start small, scale to enterprise transformation</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Let's Start Your AI Journey 🎨</h2>
+        <div class="contact-content">
+            <div class="highlight">
+                <h3>Two Ways to Get Started</h3>
+                <div style="text-align: left; max-width: 600px; margin: 1.5rem auto;">
+                    <div style="padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 10px; margin-bottom: 1rem;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">🎯 Quick Win Path</h4>
+                        <p style="margin: 0; font-size: 0.95rem;">Start with one product at flat-rate pricing. See immediate value in 1-2 weeks. Perfect for testing the waters.</p>
+                    </div>
+                    <div style="padding: 1.5rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">🏗️ Strategic Transformation</h4>
+                        <p style="margin: 0; font-size: 0.95rem;">Comprehensive AI strategy and implementation across your Salesforce ecosystem. Full consulting engagement for enterprise transformation.</p>
+                    </div>
+                </div>
+                <p style="margin-top: 1.5rem;"><strong>Book a 30-minute call and we'll discuss:</strong></p>
+                <ul style="text-align: left; max-width: 550px; margin: 1rem auto 0; list-style: none;">
+                    <li style="padding: 0.5rem 0;">✅ Which product(s) fit your immediate needs</li>
+                    <li style="padding: 0.5rem 0;">✅ Live demo of the products you're interested in</li>
+                    <li style="padding: 0.5rem 0;">✅ Flat-rate pricing for products</li>
+                    <li style="padding: 0.5rem 0;">✅ Bigger opportunities for AI transformation</li>
+                    <li style="padding: 0.5rem 0;">✅ How others have scaled from products to full consulting</li>
+                </ul>
+            </div>
+            <p style="font-size: 1.1rem; margin-bottom: 2rem;">Whether you want a single product or a complete AI overhaul, let's figure out the right starting point for you.</p>
+            <div class="contact-links">
+                <a href="mailto:Deep@archgotyou.com" class="contact-link">
+                    <span>📬</span> Deep@archgotyou.com
+                </a>
+                <a href="https://calendly.com/deep-archgotyou/30min" target="_blank" class="contact-link">
+                    <span>📅</span> Book 30-Min Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Archgotyou. AI Products + Salesforce Consulting.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.8;">Flat-Rate Products | Enterprise Consulting | Any LLM Provider</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
